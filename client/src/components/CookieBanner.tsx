@@ -71,6 +71,7 @@ export function CookieBanner() {
       marketing: true
     }));
     setIsVisible(false);
+    window.dispatchEvent(new CustomEvent('mydojo:cookiePreferencesChanged'));
     // Fire event so lead capture popup can respond
     window.dispatchEvent(new CustomEvent('mydojo:cookieAccepted'));
   };
@@ -83,6 +84,7 @@ export function CookieBanner() {
       marketing: false
     }));
     setIsVisible(false);
+    window.dispatchEvent(new CustomEvent('mydojo:cookiePreferencesChanged'));
   };
 
   const handleSavePreferences = () => {
@@ -90,6 +92,7 @@ export function CookieBanner() {
     localStorage.setItem('cookie-preferences', JSON.stringify(preferences));
     setShowPreferences(false);
     setIsVisible(false);
+    window.dispatchEvent(new CustomEvent('mydojo:cookiePreferencesChanged'));
   };
 
   return (

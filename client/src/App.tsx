@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Route, Switch } from "wouter";
+import { FlowSitesTraffic } from "@/components/FlowSitesTraffic";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { LocationProvider } from "./contexts/LocationContext";
@@ -315,6 +316,7 @@ function App() {
             <TooltipProvider>
               <StructuredData type="LocalBusiness" />
               <Toaster />
+              <FlowSitesTraffic />
               <Router />
             </TooltipProvider>
           </ChatbotProvider>
