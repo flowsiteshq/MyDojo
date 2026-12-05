@@ -1,4 +1,5 @@
 import { startFlowSitesLeadSync } from "../flowSitesLeadSync";
+import { startDreamcarzSaturdayCampaign } from "../dreamcarzSmsCampaign";
 import "dotenv/config";
 import express from "express";
 import compression from "compression";
@@ -188,6 +189,7 @@ async function startServer() {
 
   server.listen(port, () => {
     startFlowSitesLeadSync();
+    startDreamcarzSaturdayCampaign();
     console.log(`Server running on http://localhost:${port}/`);
     
     // Start background job for DojoFlow sync retry
